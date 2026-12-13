@@ -17,13 +17,13 @@ Overview
 
 Curve editor widget for `Matplotlib <https://github.com/matplotlib/matplotlib>`__.
 
-.. image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/demo-light.gif
+.. image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/demo-light.webp
    :alt: Demonstration of mpl-curve-editor capabilities.
 
 Requirements
 ------------
 
-- `Python<https://www.python.org/>`__ >=3.10
+- `Python <https://www.python.org/>`__ >=3.10
 
 Installation
 ------------
@@ -49,8 +49,10 @@ Interface
 
 .. |reset| image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/reset-light.png
    :alt: Reset curve
+   :height: 16
 .. |reset-ipympl| image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/reset-ipympl-light.png
    :alt: Reset curve (ipympl)
+   :height: 16
 
 - Left click to add a control point.
 - Right click a control point to delete it.
