@@ -49,10 +49,8 @@ Interface
 
 .. |reset| image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/reset-light.png
    :alt: Reset curve
-   :height: 16
 .. |reset-ipympl| image:: https://raw.githubusercontent.com/stygian-violet/mpl-curve-editor/master/src/docs/img/reset-ipympl-light.png
    :alt: Reset curve (ipympl)
-   :height: 16
 
 - Left click to add a control point.
 - Right click a control point to delete it.
@@ -62,10 +60,7 @@ Interface
 Development
 -----------
 
-Requirements
-^^^^^^^^^^^^
-
-- `Hatch <https://hatch.pypa.io/>`__
+Requires `Hatch <https://hatch.pypa.io/>`__.
 
 Building
 ^^^^^^^^
