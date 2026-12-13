@@ -77,7 +77,7 @@ class AddImageVariants(Transform):
             except KeyError:
                 continue
 
-            if light_class in classes or dark_class in classes:
+            if light_class in classes or dark_class in classes or '://' in uri_base:
                 continue
 
             parent = node.parent
