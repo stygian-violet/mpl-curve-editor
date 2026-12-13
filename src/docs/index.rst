@@ -11,17 +11,23 @@ mpl\_curve\_editor documentation
 
    .. grid-item::
       :columns: 12
+      :child-direction: row
 
       .. image:: https://img.shields.io/pypi/v/mpl-curve-editor.svg
          :target: https://pypi.python.org/pypi/mpl-curve-editor
+         :alt: Version
       .. image:: https://img.shields.io/pypi/status/mpl-curve-editor.svg
          :target: https://pypi.python.org/pypi/mpl-curve-editor
+         :alt: Status
       .. image:: https://img.shields.io/pypi/format/mpl-curve-editor.svg
          :target: https://pypi.python.org/pypi/mpl-curve-editor
+         :alt: Format
       .. image:: https://img.shields.io/pypi/pyversions/mpl-curve-editor.svg
          :target: https://python.org
+         :alt: Python version
       .. image:: https://img.shields.io/pypi/l/mpl-curve-editor.svg
          :target: https://github.com/stygian-violet/mpl-curve-editor/blob/master/LICENSE
+         :alt: License
 
    .. grid-item::
       :columns: 12
