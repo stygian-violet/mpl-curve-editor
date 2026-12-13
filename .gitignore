@@ -1,0 +1,15 @@
+/env
+/build
+/dist
+/result_images
+/src/docs/api
+__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+*.egg-info
+*.pyc
+*.bak
+*.FCBak
+*.log

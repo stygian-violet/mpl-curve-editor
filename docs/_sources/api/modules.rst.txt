@@ -1,0 +1,7 @@
+mpl_curve_editor
+================
+
+.. toctree::
+   :maxdepth: 2
+
+   mpl_curve_editor

@@ -1,0 +1,220 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mpl-curve-editor"
+dynamic = ["version"]
+description = "Curve editor widget for Matplotlib."
+readme = "README.rst"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "stygian-violet", email = "stygianviol3t@proton.me" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: Matplotlib",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "matplotlib",
+  "numpy",
+]
+
+[project.optional-dependencies]
+interpolation = [
+  "scipy",
+]
+
+[project.urls]
+Documentation = "https://stygian-violet.github.io/mpl-curve-editor"
+Source = "https://github.com/stygian-violet/mpl-curve-editor"
+Issues = "https://github.com/stygian-violet/mpl-curve-editor/issues"
+Changelog = "https://github.com/stygian-violet/mpl-curve-editor/blob/master/CHANGELOG.rst"
+
+[tool.hatch.version]
+path = "src/mpl_curve_editor/__about__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/.github",
+  "/docs",
+]
+
+[tool.hatch.envs.hatch-test]
+dev-mode = true
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/mpl_curve_editor examples tools}"
+
+[tool.hatch.envs.docs]
+extra-dependencies = [
+  "sphinx>=8.2.0",
+  "sphinx-pyproject",
+  "sphinx-github-style",
+  "sphinx-design",
+  "numpydoc",
+  "furo",
+]
+
+[tool.hatch.envs.docs.scripts]
+build = "sphinx-build -a -n src/docs/ docs/"
+
+[tool.mypy]
+disallow_untyped_defs = true
+enable_error_code = [ "ignore-without-code" ]
+
+[tool.coverage.run]
+source_pkgs = ["mpl_curve_editor", "tests"]
+branch = true
+parallel = true
+omit = [
+  "**/tests/**/*",
+  "**/__about__.py"
+]
+
+[tool.coverage.paths]
+mpl_curve_editor = ["src/mpl_curve_editor", "*/mpl_curve_editor"]
+tests = ["tests", "*/mpl-curve-editor/tests"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.format]
+preview = true
+quote-style = "single"
+
+[tool.ruff.lint]
+preview = true
+ignore = [
+  "DOC502",  # docstring-extraneous-exception
+  "TID252",  # relative-imports
+  "TRY003",  # raise-vanilla-args
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/mpl_curve_editor/curve.py" = [
+  "PLR2004",  # magic-value-comparison
+]
+"src/mpl_curve_editor/interp.py" = [
+  "PLC0415",  # import-outside-top-level
+]
+"src/mpl_curve_editor/widget.py" = [
+  "DOC201",  # docstring-missing-returns
+]
+"src/docs/conf.py" = [
+  "F821",    # undefined-name
+  "INP001",  # implicit-namespace-package
+]
+"examples/**/*" = [
+  "F841",   # unused-variable
+  "RUF059", # unused-unpacked-variable
+  "T201",   # print
+]
+"tests/**/*" = [
+  "FBT001",  # boolean-type-hint-positional-argument
+  "N814",    # camelcase-imported-as-constant
+  "N817",    # camelcase-imported-as-acronym
+  "S101",    # assert
+  "SLF001",  # private-member-access
+]
+"tools/**/*" = [
+  "N812",  # lowercase-imported-as-non-lowercase
+  "T201",  # print
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.sphinx-pyproject]
+project = "mpl-curve-editor"
+copyright = "2026, stygian-violet"
+templates_path = ['_templates']
+html_static_path = ['_static']
+html_theme = "furo"
+html_css_files = ['css/custom.css']
+python_maximum_signature_line_length = 80
+extensions = [
+  "sphinx.ext.apidoc",
+  "sphinx.ext.autodoc",
+  "sphinx.ext.autosummary",
+  "sphinx.ext.githubpages",
+  "sphinx.ext.intersphinx",
+  "sphinx_github_style",
+  "sphinx_design",
+  "numpydoc",
+]
+
+pygments_style = "sphinx"
+pygments_dark_style = "monokai"
+
+apidoc_modules = [
+  { "path" = "../mpl_curve_editor", "destination" = "api/" },
+]
+apidoc_separate_modules = true
+apidoc_max_depth = 2
+apidoc_module_first = true
+
+autodoc_class_signature = "mixed"
+autodoc_member_order = "groupwise"
+autodoc_typehints = "signature"
+autodoc_typehints_format = "short"
+
+numpydoc_class_members_toctree = false
+numpydoc_show_inherited_class_members = false
+# numpydoc_validation_checks = [ "all" ]
+numpydoc_xref_param_type = true
+numpydoc_xref_ignore = [
+  "optional",
+  "default",
+  "shape",
+  "length",
+  "implements",
+  "properties",
+  "same",
+  "as",
+  "of",
+  "or",
+  "n",
+  "k",
+]
+
+linkcode_blob = "v{version}"
+linkcode_url = "https://github.com/stygian-violet/mpl-curve-editor"
+linkcode_link_text = "[source]"
+
+[[tool.sphinx-pyproject.autodoc_default_options]]
+special-members = "__call__, __iter__, __len__, __getitem__, __setitem__, __delitem__"
+ignore-module-all = true
+
+[[tool.sphinx-pyproject.intersphinx_mapping]]
+python = "https://docs.python.org/3"
+matplotlib = "http://matplotlib.org/stable"
+numpy = "https://docs.scipy.org/doc/numpy"
+scipy = "https://docs.scipy.org/doc/scipy"
+
+[[tool.sphinx-pyproject.numpydoc_xref_aliases]]
+array-like = "numpy.typing.ArrayLike"
+dtype-like = "numpy.typing.DTypeLike"
