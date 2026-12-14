@@ -1,7 +1,0 @@
-mpl\_curve\_editor.util module
-==============================
-
-.. automodule:: mpl_curve_editor.util
-   :members:
-   :show-inheritance:
-   :undoc-members:
