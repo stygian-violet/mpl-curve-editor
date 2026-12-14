@@ -47,7 +47,6 @@ path = "src/mpl_curve_editor/__about__.py"
 [tool.hatch.build.targets.sdist]
 exclude = [
   "/.github",
-  "/docs",
 ]
 
 [tool.hatch.envs.hatch-test]
