@@ -12,6 +12,7 @@ mpl\_curve\_editor documentation
    .. grid-item::
       :columns: 12
       :child-direction: row
+      :child-align: justify
 
       .. image:: https://img.shields.io/pypi/v/mpl-curve-editor.svg
          :target: https://pypi.python.org/pypi/mpl-curve-editor
