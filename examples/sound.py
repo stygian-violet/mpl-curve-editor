@@ -22,7 +22,7 @@ from multiprocessing import Process
 from multiprocessing.shared_memory import SharedMemory
 from multiprocessing.synchronize import Lock as MpLock
 from threading import Thread
-from typing import Any, Protocol, Self, cast
+from typing import Any, Protocol, TypeVar, cast
 
 import numpy as np
 import numpy.typing as npt
@@ -37,6 +37,8 @@ except ImportError as ex:
     sounddevice = None
 
 from mpl_curve_editor import Curve, CurveEditor
+
+SharedArraySelf = TypeVar('SharedArraySelf', bound='SharedArray')
 
 
 class ArrayStream(Protocol):
@@ -77,8 +79,10 @@ class SharedArray(AbstractContextManager):
     @classmethod
     @contextmanager
     def open(
-        cls: type[Self], shape: int | tuple[int, ...], dtype: npt.DTypeLike
-    ) -> abc.Generator[Self, None, None]:
+        cls: type[SharedArraySelf],
+        shape: int | tuple[int, ...],
+        dtype: npt.DTypeLike,
+    ) -> abc.Generator[SharedArraySelf, None, None]:
         """Create a new shared array.
 
         Parameters
@@ -90,7 +94,7 @@ class SharedArray(AbstractContextManager):
 
         Yields
         ------
-        ~typing.Self
+        SharedArraySelf
             Created array.
         """
         size = np.prod(shape).item() * np.dtype(dtype).itemsize
@@ -106,17 +110,19 @@ class SharedArray(AbstractContextManager):
 
     @classmethod
     @contextmanager
-    def attach(cls: type[Self], ar: Self) -> abc.Generator[Self, None, None]:
+    def attach(
+        cls: type[SharedArraySelf], ar: SharedArraySelf
+    ) -> abc.Generator[SharedArraySelf, None, None]:
         """Attach to an existing shared array created in a parent process.
 
         Parameters
         ----------
-        ar : ~typing.Self
+        ar : SharedArraySelf
             Array to attach to.
 
         Yields
         ------
-        ~typing.Self
+        SharedArraySelf
             Attached array.
         """
         shm = SharedMemory(ar.shm.name)
@@ -199,12 +205,12 @@ class GeneratorConfig:
         self.eq_changed.set()
 
     @contextmanager
-    def attach(self) -> abc.Generator[Self, None, None]:
+    def attach(self) -> abc.Generator['GeneratorConfig', None, None]:
         """Attach to the shared arrays created in a parent process.
 
         Yields
         ------
-        ~typing.Self
+        GeneratorConfig
         """
         with (
             SharedArray.attach(self.eq) as eq,

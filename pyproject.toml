@@ -110,6 +110,7 @@ quote-style = "single"
 preview = true
 ignore = [
   "DOC502",  # docstring-extraneous-exception
+  "PYI019",  # custom-type-var-for-self
   "TID252",  # relative-imports
   "TRY003",  # raise-vanilla-args
 ]
