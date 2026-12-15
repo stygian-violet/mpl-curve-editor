@@ -88,6 +88,7 @@ exclude_lines = [
 
 [tool.pyrefly]
 python-version = "3.10"
+preset = "default"
 project-includes = [
   "src",
   "examples",
