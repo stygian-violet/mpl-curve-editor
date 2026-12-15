@@ -41,6 +41,6 @@ Linting
 Uploading
 ---------
 
-.. code-block:: bash
-
-    hatch publish
+The package is built and uploaded by
+`GitHub Actions <https://github.com/stygian-violet/mpl-curve-editor/blob/master/.github/workflows/release.yml>`__
+when a version tag is pushed.
