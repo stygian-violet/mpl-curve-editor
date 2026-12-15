@@ -22,8 +22,8 @@ def test_const_extrapolation() -> None:
     @const_extrapolation
     class TestInterpolator:
         def __init__(self, xs: npt.ArrayLike, ys: npt.ArrayLike):
-            self.xs = xs
-            self.ys = ys
+            self.xs = np.asarray(xs, dtype=np.float64)
+            self.ys = np.asarray(ys, dtype=np.float64)
 
         def __call__(self, xs: npt.ArrayLike) -> np.ndarray:
             return np.multiply(xs, 2)

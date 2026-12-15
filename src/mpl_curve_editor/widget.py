@@ -1,3 +1,4 @@
+import warnings
 from collections.abc import Callable, Iterable
 from enum import IntEnum
 from itertools import islice, zip_longest
@@ -79,7 +80,10 @@ class ResetTool(ToolBase):
         self.widget = widget
 
     def trigger(
-        self, _sender: Any, _event: ToolEvent, _data: Any = None
+        self,
+        sender: Any,  # noqa: ARG002
+        event: ToolEvent,  # noqa: ARG002
+        data: Any = None,  # noqa: ARG002
     ) -> None:
         self.widget.reset()
 
@@ -289,7 +293,7 @@ class CurveEditor(AxesWidget):
         # https://github.com/matplotlib/ipympl/issues/270
         if hasattr(tb, 'toolitems'):
             tb.reset_curve = self.reset  # type:ignore[attr-defined,union-attr]
-            tb.toolitems = (
+            tb.toolitems = (  # type:ignore[missing-attribute]
                 *tb.toolitems,
                 ('Reset', 'Reset curve', 'minus', 'reset_curve'),
             )
@@ -414,7 +418,10 @@ class CurveEditor(AxesWidget):
         self.mpl_points.set_data(self.curve.points[0], self.curve.points[1])
         if self._useblit:
             if self._background is not None:
-                self.canvas.restore_region(self._background)
+                try:
+                    self.canvas.restore_region(self._background)  # type: ignore[missing-attribute]
+                except AttributeError as ex:
+                    warnings.warn(repr(ex), stacklevel=1)
             self.ax.draw_artist(self.mpl_curve)
             self.ax.draw_artist(self.mpl_points)
             self.canvas.blit(self.ax.bbox)

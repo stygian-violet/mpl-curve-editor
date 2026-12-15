@@ -125,7 +125,7 @@ class Options:
             self.editor.curve.interpolator = LinearInterpolator
             if self.editor.sample > 0:
                 self.sample.set_val(0)
-        else:
+        elif scipy is not None:
             self.editor.curve.interpolator = getattr(scipy.interpolate, value)
             if self.editor.sample == 0:
                 self.sample.set_val(self.editor.get_default_sample_count())

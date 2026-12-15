@@ -20,17 +20,17 @@ class Transform(Protocol):
     matplotlib.transforms.Transform
     """
 
-    def transform(self, xs: npt.ArrayLike) -> np.ndarray:
+    def transform(self, values: npt.ArrayLike, /) -> np.ndarray:
         """Transform coordinates.
 
         Parameters
         ----------
-        xs : array-like
+        values : array-like
             Coordinates to transform.
 
         Returns
         -------
-        ndarray, same shape as `xs`
+        ndarray, same shape as `values`
             Transformed coordinates.
         """
 

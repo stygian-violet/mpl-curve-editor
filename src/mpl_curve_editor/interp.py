@@ -1,4 +1,4 @@
-from typing import Protocol, cast
+from typing import Protocol
 
 import numpy as np
 import numpy.typing as npt
@@ -26,9 +26,9 @@ class Interpolator(Protocol):
     scipy.interpolate.CubicSpline
     """
 
-    def __init__(self, xs: npt.ArrayLike, ys: npt.ArrayLike): ...
+    def __init__(self, xs: npt.ArrayLike, ys: npt.ArrayLike, /): ...
 
-    def __call__(self, xs: npt.ArrayLike) -> np.ndarray:
+    def __call__(self, xs: npt.ArrayLike, /) -> np.ndarray:
         """Evaluate the interpolant.
 
         Parameters
@@ -76,7 +76,7 @@ class LinearInterpolator:
         ndarray, same shape as `xs`
             Interpolated values.
         """
-        return np.interp(np.asarray(xs), self._xs, self._ys)
+        return np.asarray(np.interp(np.asarray(xs), self._xs, self._ys))
 
 
 def const_extrapolation(cls: type[Interpolator]) -> type[Interpolator]:
@@ -96,12 +96,12 @@ def const_extrapolation(cls: type[Interpolator]) -> type[Interpolator]:
     class ConstExtrapolation(cls):  # type: ignore[valid-type,misc]
         def __init__(self, xs: npt.ArrayLike, ys: npt.ArrayLike):
             xsa, ysa = np.asarray(xs), np.asarray(ys)
-            super().__init__(xsa, ysa)
+            super().__init__(xsa, ysa)  # type: ignore[missing-attribute]
             self._xmin = xsa[0]
             self._xmax = xsa[-1]
 
         def __call__(self, xs: npt.ArrayLike) -> np.ndarray:
-            return super().__call__(np.clip(xs, self._xmin, self._xmax))
+            return super().__call__(np.clip(xs, self._xmin, self._xmax))  # type: ignore[missing-attribute]
 
     return ConstExtrapolation
 
@@ -121,8 +121,6 @@ def get_default_interpolator() -> type[Interpolator]:
     try:
         from scipy.interpolate import PchipInterpolator
 
-        return const_extrapolation(
-            cast('type[Interpolator]', PchipInterpolator)
-        )
+        return const_extrapolation(PchipInterpolator)
     except ImportError:
         return LinearInterpolator

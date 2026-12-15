@@ -1,13 +1,12 @@
 import math
 from collections.abc import Generator, Iterable
-from enum import StrEnum
+from enum import Enum
 from itertools import repeat
 from math import isclose
 from typing import Any
 from unittest.mock import Mock
 
 import numpy as np
-import numpy.typing as npt
 import pytest
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
@@ -26,7 +25,7 @@ from mpl_curve_editor.interp import LinearInterpolator
 FIGURE_TOLERANCE = 0.01
 
 
-class MouseEventType(StrEnum):
+class MouseEventType(Enum):
     PRESS = 'button_press_event'
     RELEASE = 'button_release_event'
     MOVE = 'motion_notify_event'
@@ -43,13 +42,13 @@ def axes() -> Generator[Axes, None, None]:
 
 def do_mouse_event(
     ax: Axes,
-    name: MouseEventType,
+    event: MouseEventType,
     x: float | None,
     y: float | None,
     button: MouseButton | None,
 ) -> None:
     xy = (x if x is not None else 0, y if y is not None else 0)
-    ev = MouseEvent._from_ax_coords(name, ax, xy, button)
+    ev = MouseEvent._from_ax_coords(event.value, ax, xy, button)  # type: ignore[missing-attribute]
     if x is None:
         ev.xdata = None
     if y is None:
@@ -80,8 +79,8 @@ def test_widget_sample(fig_test: Figure, fig_ref: Figure) -> None:
         def __init__(self, *_: Any):
             pass
 
-        def __call__(self, xs: np.ndarray) -> np.ndarray:
-            return np.sin(2 * math.pi * xs)
+        def __call__(self, xs: np.ArrayLike) -> np.ndarray:
+            return np.sin(2 * math.pi * np.array(xs))
 
     sample = 10
     points = [[0, 0.25, 1], [0.0, 1.0, 0.0]]
@@ -109,7 +108,7 @@ def test_widget_edit(useblit: bool, fig_test: Figure, fig_ref: Figure) -> None:
     ax.set_ylim(0, 1)
     curve = Curve([[0, 1], [0, 0]], interpolator=LinearInterpolator)
     widget = CurveEditor(ax, curve, useblit=useblit)
-    if useblit and not widget.canvas.supports_blit:
+    if useblit and (widget.canvas is None or not widget.canvas.supports_blit):
         pytest.skip('matplotlib backend does not support blitting')
     do_mouse_event(ax, MouseEventType.PRESS, 0.25, 0.25, MouseButton.LEFT)
     do_mouse_event(ax, MouseEventType.MOVE, 0.5, 0.25, MouseButton.LEFT)
@@ -138,7 +137,7 @@ def test_widget_left_click_and_drag(
     x: float,
     y: float,
     drag: int,
-    points: npt.ArrayLike,
+    points: list[list[float]],
     start_calls: int,
     change_calls: int,
     end_calls: int,
@@ -190,7 +189,7 @@ def test_widget_drag_over(
     epc: EC,
     start: tuple[float, float],
     end: tuple[float, float],
-    points: npt.ArrayLike,
+    points: list[list[float]],
 ) -> None:
     curve = Curve([[0, 0.5, 1], [0, 1, 0]], epc, rel_tol=0, abs_tol=0.1)
     _widget = CurveEditor(axes, curve, drag_over=dob)
@@ -212,7 +211,7 @@ def test_widget_right_click(
     axes: Axes,
     x: float,
     y: float,
-    points: npt.ArrayLike,
+    points: list[list[float]],
     start_calls: int,
     change_calls: int,
     end_calls: int,
