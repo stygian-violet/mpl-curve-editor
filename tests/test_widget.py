@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import Mock
 
 import numpy as np
+import numpy.typing as npt
 import pytest
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
@@ -48,12 +49,11 @@ def do_mouse_event(
     button: MouseButton | None,
 ) -> None:
     xy = (x if x is not None else 0, y if y is not None else 0)
-    ev = MouseEvent._from_ax_coords(event.value, ax, xy, button)  # type: ignore[missing-attribute]
-    if x is None:
-        ev.xdata = None
-    if y is None:
-        ev.ydata = None
-    ev._process()
+    xt, yt = ax.transData.transform(xy)
+    ev = MouseEvent(event.value, ax.figure.canvas, xt, yt, button)
+    ev.inaxes = ax
+    ev.xdata, ev.ydata = x, y
+    ev.canvas.callbacks.process(ev.name, ev)
 
 
 @check_figures_equal(tol=FIGURE_TOLERANCE)
@@ -79,7 +79,7 @@ def test_widget_sample(fig_test: Figure, fig_ref: Figure) -> None:
         def __init__(self, *_: Any):
             pass
 
-        def __call__(self, xs: np.ArrayLike) -> np.ndarray:
+        def __call__(self, xs: npt.ArrayLike) -> np.ndarray:
             return np.sin(2 * math.pi * np.array(xs))
 
     sample = 10
@@ -295,7 +295,7 @@ def test_widget_get_default_sample_count(
         def __init__(self, *_: Any):
             pass
 
-        def __call__(self, xs: np.ArrayLike) -> np.ndarray:
+        def __call__(self, xs: npt.ArrayLike) -> np.ndarray:
             return np.array(xs)
 
     curve = Curve([[0, 1], [0, 1]], interpolator=TestInterpolator)
