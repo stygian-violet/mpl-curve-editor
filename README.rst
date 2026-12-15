@@ -92,9 +92,7 @@ Linting
 
 .. code-block:: bash
 
-    hatch check fmt
-    hatch check code
-    hatch run types:check
+    hatch check
 
 Uploading
 ^^^^^^^^^
