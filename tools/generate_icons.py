@@ -66,7 +66,7 @@ def generate_icons() -> list[str]:
 
         svg_link_path = os.path.join(ICON_DIR, f'{name}-symbolic.svg')
         print(svg_link_path)
-        os.symlink(svg_path, svg_link_path)
+        os.symlink(os.path.basename(svg_path), svg_link_path)
 
         png_path = os.path.join(ICON_DIR, f'{name}.png')
         print(png_path)

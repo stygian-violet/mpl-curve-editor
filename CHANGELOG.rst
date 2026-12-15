@@ -12,6 +12,7 @@ In Development
 - Fix: Make examples compatible with Python 3.10.
 - Fix: Disable image variant generation for external images in the documentation.
 - Fix: Fix image alignment on the documentation main page.
+- Fix: Fix ``*-symbolic.svg`` icons.
 
 0.1.1 (2026-12-13)
 ------------------
